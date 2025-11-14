@@ -25,6 +25,7 @@ The following steps are to be taken.
    web portal with the appropriate credentials.
 6. Download the installers and validate (test) them, including testing the SHA256sums.
 7. Create a git tag with `git tag -a <tagname>` and push the tag to origin. e.g. `git tag -a v29-rc1; git push origin --tags`.
-8. Create a release on the (https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases)[release page] using the created tag.
+8. Create a release on the [releases page](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases) using the created tag. Start by creating a Draft with the **Draft a new release** button. Select the tag you created in tag 7 and fill in the details as required.
 9. Upload the tested installers to the release using the **Attach binaries by dropping them here or selecting them **.
-7. **Publishing** The manual follow-up step is to update the links to the installers in the sibling of this repo, https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site.
+10. Publish the release after uploading with the button at the bottom of the page. This makes the release and its artifacts public.
+11. **Publishing** The manual follow-up step is to update the links to the installers in the sibling of this repo, https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site.
