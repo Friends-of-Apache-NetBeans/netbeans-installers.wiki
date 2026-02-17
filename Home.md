@@ -10,22 +10,14 @@ The following steps are to be taken.
 1. Apache NetBeans publishes a new release as a zip file at the Apache NetBeans public URL.
    * for release candidates, this is https://nightlies.apache.org/netbeans/candidate/netbeans/
    * for releases this is https://dlcdn.apache.org/netbeans/netbeans
-   This step happens outside this organization: Friends of Apache NetBeans (FoAN).
-2. After being triggered by the Apache release committee, we start the packaging of the installers by updating the links and SHA sum values.<br/>
-   a. FoAN updates the link to the zip file and the SHA sum value, and if required, the links to the platform-specific JDKs and its SHA value, in the file /build.properties.<br/>
+   This step happens outside of this organization: Friends of Apache NetBeans (FoAN).
+2. After being triggered by the Apache release committee, we start the packaging of the installers by updating the links and SHA sum values in the file `build.properties` in the root of this repository .<br/>
+   a. FoAN updates the link to the zip file and the SHA sum value, and if required, the links to the platform-specific JDKs and their SHA values, in the file `build.properties`.<br/>
    b. FoAN runs the GitHub **validate** action to validate and optionally download the zip and verify those against the sha values.
-3. FoAN runs the **build** action. This should result in 6 installers; 3 variants for Linux: deb in x64 and arm flavor, and rpm in x64 flavor; 2 for macOS in x64 and arm flavor, and 1 for Windows in x64 flavor.<br/>
-  The current (as of 2025-11-02) build script creates the installers but doesn't release them yet.
-4. We propose to include the GitHub release action in the build step and do the publishing in a follow-up step. This results in released artifacts as far as the 
-5. Built and signed installers. 
-  * The Linux installers are good to go without additional signing.
-  * The signing of the macOS installers is done by nbpackage.
-  * The signing for the Windows installers is done using the SignPath `signpath/github-action-submit-signing-request@v1` actions plugin.
-   The values used for `secrets.SIGNPATH_API_TOKEN` and `secrets.SIGNPATH_ORGANIZATION_ID` are to be configured on the signpath.io 
-   web portal with the appropriate credentials.
-6. Download the installers and validate (test) them, including testing the SHA256sums.
-7. Create a git tag with `git tag -a <tagname>` and push the tag to origin. e.g. `git tag -a v29-rc1; git push origin --tags`.
-8. Create a release on the [releases page](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases) using the created tag. Start by creating a Draft with the **Draft a new release** button. Select the tag you created in tag 7 and fill in the details as required.
-9. Upload the tested installers to the release using the **Attach binaries by dropping them here or selecting them **.
-10. Publish the release after uploading with the button at the bottom of the page. This makes the release and its artifacts public.
-11. **Publishing** The manual follow-up step is to update the links to the installers in the sibling of this repo, https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site.
+2. FoAN creates a tag and a release based on that tag. Both can be created on the page [Releases](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases).
+4. FoAN runs the **build** action on the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml), based on the tag and for this release. This should result in 6 installers: 3 variants for Linux: `.deb` in x64 and arm flavor, and `.rpm` in x64 flavor; 2 for macOS in x64 and arm flavor, and 1 for Windows in x64 flavor.<br/>
+  The current (as of 2026-02-17) build script creates the installers and pushes all but the macOS-specific installers to the release.
+4. The macOS installers need some extra processing, which is started in the build job. This notarization process takes some time. We will not wait for it to complete. Instead we simply let some time (typically 1 hour) pass. 
+5. After that hour, we trigger the final Staple step for the macOS installers. This runs the X-code stapler. After the stapling completes, the installer with the stapled ticket to it is uploaded to the release.
+6. We can now publish the release on the releases page, possibbly after updating the release notes.
+7. To make the release visible on the [installers page](httsp://installers.friendsofapachenetbeans.org), we need to switch to the [installers-site Actions](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/actions) and run the update and thereafter the Deploy action.
