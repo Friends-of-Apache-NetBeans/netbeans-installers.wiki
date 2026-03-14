@@ -13,7 +13,7 @@ be the act of updating the link to the (newly) released version of Apache NetBea
 * If you want your macos packages stapled, wait approximately one hour and the run the *staple* action.
 * All packages should become visible in the release page.
 * To publish press the publish button on the release page.
-* To make the packages visible on the website, move over to the site repo and run the update and deploy actions in that order.
+* To make the packages visible on the website, move over to the site repo and run the *update* and *deploy* actions in that order.
 
 # Steps to publish a release of Apache NetBeans installers
 
@@ -37,15 +37,15 @@ In the build action form you need to supply the release-tag, and supply the netb
 5. After that hour, we trigger the final *Staple* step for the macOS installers. This runs the X-code stapler. After the stapling completes, the installer with the stapled ticket to it is uploaded to the release.
 6. To make the release visible to te public, you must publish it, 
 6. We can now publish the release on the releases page, possibbly after updating the release notes and by using the *publish* button.
-7. To make the release visible on the [installers page](httsp://installers.friendsofapachenetbeans.org), we need to switch to the [installers-site Actions](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/actions) and run the update and thereafter the Deploy action. Again provide the release tag in the update action form.
+7. To make the release visible on the [installers page](httsp://installers.friendsofapachenetbeans.org), we need to switch to the [installers-site Actions](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/actions) and run the *Update* and thereafter the *Deploy* action. Again provide the release tag in the *update* action form.
 
 # add additional JDK variants.
 
-Currently we have `zulu-25`, `zulu-21`, `temurin-25`, `zulufx-25`, and `none` for no bundled JDK to choose from. If you want another, say zulu-26, create a new `.properties` file e.g. `zulu-26.properties`. Use one of the other properties-files as template and adapt the values. Make sure to update the url and sha values.
+Currently we have `zulu-25`, `zulu-21`, `temurin-25`, `zulufx-25`, and `none` (for no bundled JDK) to choose from. If you want another, say zulu-26, create a new `.properties` file e.g. `zulu-26.properties`. Use one of the other properties-files as template and adapt the values. Make sure to update the url and sha values.
 
 You can then use that jdk as choice file in your next build.
 
-Also, whenever a new update of one of the JDK LTS releases is published, someone should update the associated file(s).
+Also, whenever a new update of one of the JDK LTS releases is published, someone should update the associated file(s), so the next builds use the newest releases of those JDKs.
 
 # The role of the build.properties file.
 
