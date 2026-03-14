@@ -1,9 +1,6 @@
-Welcome to the NetBeans installers wiki!
+# Building and publishing Apache NetBeans installer packages.
 
-**Summary** Publication is the act that occurs after a GitHub release has been activated. We consider publication to
-be the act of updating the link to the (newly) released version of Apache NetBeans.
-
-# TL;DR.
+## TL;DR.
 * Choose a netbeans and JDK combination. Example `nb29` and `zulu-25`.
 * Combine the names in a release tag e.g `nb29-zulu-25`. Create the release with that tag on the releases page.
 * In the build action, enter the release, the  netbeans and jdk names given before (nb29-zulu-25, nb29, and zulu-25).
@@ -15,7 +12,7 @@ be the act of updating the link to the (newly) released version of Apache NetBea
 * To publish press the publish button on the release page.
 * To make the packages visible on the website, move over to the site repo and run the *update* and *deploy* actions in that order.
 
-# Steps to publish a release of Apache NetBeans installers
+## Detailed teps to publish a release of Apache NetBeans installers
 
 1. Apache NetBeans publishes a new release as a zip file at the Apache NetBeans public URL.
    * for release candidates, this is https://nightlies.apache.org/netbeans/candidate/netbeans/
@@ -39,7 +36,7 @@ In the build action form you need to supply the release-tag, and supply the netb
 6. We can now publish the release on the releases page, possibbly after updating the release notes and by using the *publish* button.
 7. To make the release visible on the [installers page](httsp://installers.friendsofapachenetbeans.org), we need to switch to the [installers-site Actions](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/actions) and run the *Update* and thereafter the *Deploy* action. Again provide the release tag in the *update* action form.
 
-# add additional JDK variants.
+## Additional JDK variants.
 
 Currently we have `zulu-25`, `zulu-21`, `temurin-25`, `zulufx-25`, and `none` (for no bundled JDK) to choose from. If you want another, say zulu-26, create a new `.properties` file e.g. `zulu-26.properties`. Use one of the other properties-files as template and adapt the values. Make sure to update the url and sha values.
 
@@ -47,11 +44,12 @@ You can then use that jdk as choice file in your next build.
 
 Also, whenever a new update of one of the JDK LTS releases is published, someone should update the associated file(s), so the next builds use the newest releases of those JDKs.
 
-# The role of the build.properties file.
+## The role of the build.properties file.
 
 The build properties file specifiess the nbpackage version with url and sha value.
 It also specifies the default netbeans and jdk choices, as well as the package-publisher.
-Through the way the property files are combined, the values in the nbXY and tge jdk properties file can override the
-values in the build.properties file, thereby making it almost effortless to build different nb and jdk combinations.
+Through the way the property files are combined, the values in the nbXY and the jdk properties file can override the
+values as given in the build.properties file, thereby making it almost effortless to build different nb and jdk combinations.
+
 
 
