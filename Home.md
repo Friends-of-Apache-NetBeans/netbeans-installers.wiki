@@ -3,21 +3,55 @@ Welcome to the NetBeans installers wiki!
 **Summary** Publication is the act that occurs after a GitHub release has been activated. We consider publication to
 be the act of updating the link to the (newly) released version of Apache NetBeans.
 
-# This page describes the steps involved in publishing Apache NetBeans installers
+# TL;DR.
+* Choose a netbeans and JDK combination. Example `nb29` and `zulu-25`.
+* Combine the names in a release tag e.g `nb29-zulu-25`. Create the release with that tag.
+* In the build action, enter the release, the  netbeans and jdk names given before (nb29-zulu-25, nb29, and zulu-25).
+* Select if you want signing for macos and window.
+* Select which packages you want from deb_x86, deb_arm64, rpm_x64, windows_x64, macos_x64, and/or macos_arm64.
+* Press the run action button. The build step for all takes between 3 and 10 minutes, with the windows variant taking the longest.
+* If you want your macos packages stapled, wait approximately one hour and the run the *staple* action.
+* All packages should become visible in the release page.
+* To publish press the publish button on the release page.
+* To make the packages visible on the website, move over to the site repo and run the update and deploy actions in that order.
 
-The following steps are to be taken.
+# Steps to publish a release of Apache NetBeans installers
 
 1. Apache NetBeans publishes a new release as a zip file at the Apache NetBeans public URL.
    * for release candidates, this is https://nightlies.apache.org/netbeans/candidate/netbeans/
    * for releases this is https://dlcdn.apache.org/netbeans/netbeans
    This step happens outside of this organization: Friends of Apache NetBeans (FoAN).
-2. After being triggered by the Apache release committee, we start the packaging of the installers by updating the links and SHA sum values in the file `build.properties` in the root of this repository .<br/>
-   a. FoAN updates the link to the zip file and the SHA sum value, and if required, the links to the platform-specific JDKs and their SHA values, in the file `build.properties`.<br/>
-   b. FoAN runs the GitHub **validate** action to validate and optionally download the zip and verify those against the sha values.
-2. FoAN creates a tag and a release based on that tag. Both can be created on the page [Releases](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases).
-4. FoAN runs the **build** action on the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml), based on the tag and for this release. This should result in 6 installers: 3 variants for Linux: `.deb` in x64 and arm flavor, and `.rpm` in x64 flavor; 2 for macOS in x64 and arm flavor, and 1 for Windows in x64 flavor.<br/>
+2. After being triggered by the Apache release committee, we start the packaging of the installers 
+   by updating the links and SHA sum values in the file `nbXY.properties` in the root of this repository, where XY is the netbeans release version. Example `nb29.properties`<br/>
+   a. Update the link to the zip file and the SHA sum value.
+   b. If the JDK version needs updating, create or the links to the platform-specific JDKs and their SHA values, in the file
+   JDKNAME.properties. Example: `zulu-25.properties`<br/>
+   c. Run the GitHub **validate** action to validate and optionally download the zip and verify those against the sha values.
+2. Create a tag and a github-release based on that tag. Both can be created on the page [Releases](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases). Example tag and release tag `nb29-zulu-25`.
+4. Run the **build** action on the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml), based on the tag for this release.
+In the build action form you need to supply the release-tag, and supply the netbeans version and jdk version you want into the release.  For the example values that would be nb29 and zulu-25.
+ Select if you want the windows and macos packages signed. Then select which packages you want built.
+ This should result in max 6 installers: 3 variants for Linux: `.deb` in x64 and arm flavor, and `.rpm` in x64 flavor; 2 for macOS in x64 and arm flavor, and 1 for Windows in x64 flavor.<br/>
   The current (as of 2026-02-17) build script creates the installers and pushes all but the macOS-specific installers to the release.
 4. The macOS installers need some extra processing, which is started in the build job. This notarization process takes some time. We will not wait for it to complete. Instead we simply let some time (typically 1 hour) pass. 
-5. After that hour, we trigger the final Staple step for the macOS installers. This runs the X-code stapler. After the stapling completes, the installer with the stapled ticket to it is uploaded to the release.
-6. We can now publish the release on the releases page, possibbly after updating the release notes.
-7. To make the release visible on the [installers page](httsp://installers.friendsofapachenetbeans.org), we need to switch to the [installers-site Actions](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/actions) and run the update and thereafter the Deploy action.
+5. After that hour, we trigger the final *Staple* step for the macOS installers. This runs the X-code stapler. After the stapling completes, the installer with the stapled ticket to it is uploaded to the release.
+6. To make the release visible to te public, you must publish it, 
+6. We can now publish the release on the releases page, possibbly after updating the release notes and by using the *publish* button.
+7. To make the release visible on the [installers page](httsp://installers.friendsofapachenetbeans.org), we need to switch to the [installers-site Actions](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/actions) and run the update and thereafter the Deploy action. Again provide the release tag in the update action form.
+
+# add additional JDK variants.
+
+Currently we have `zulu-25`, `zulu-21`, `temurin-25`, `zulufx-25`, and `none` for no bundled JDK to choose from. If you want another, say zulu-26, create a new `.properties` file e.g. `zulu-26.properties`. Use one of the other properties-files as template and adapt the values. Make sure to update the url and sha values.
+
+You can then use that jdk as choice file in your next build.
+
+Also, whenever a new update of one of the JDK LTS releases is published, someone should update the associated file(s).
+
+# The role of the build.properties file.
+
+The build properties file specifiess the nbpackage version with url and sha value.
+It also specifies the default netbeans and jdk choices, as well as the package-publisher.
+Through the way the property files are combined, the values in the nbXY and tge jdk properties file can override the
+values in the build.properties file, thereby making it almost effortless to build different nb and jdk combinations.
+
+
