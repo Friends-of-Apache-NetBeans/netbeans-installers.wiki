@@ -5,7 +5,7 @@ be the act of updating the link to the (newly) released version of Apache NetBea
 
 # TL;DR.
 * Choose a netbeans and JDK combination. Example `nb29` and `zulu-25`.
-* Combine the names in a release tag e.g `nb29-zulu-25`. Create the release with that tag.
+* Combine the names in a release tag e.g `nb29-zulu-25`. Create the release with that tag on the releases page.
 * In the build action, enter the release, the  netbeans and jdk names given before (nb29-zulu-25, nb29, and zulu-25).
 * Select if you want signing for macos and window.
 * Select which packages you want from deb_x86, deb_arm64, rpm_x64, windows_x64, macos_x64, and/or macos_arm64.
