@@ -61,7 +61,7 @@ You can find examplees of the properties files for the latest FoAN build below.
 ```properties
 netbeans.properties=nb29.properties
 jdk.properties=zulu-25.properties
-package.publisher="<a href=\"https://www.friendsofapachenetbeans.org\">Friends of Apache NetBeans (FoAN)</a>"
+package.publisher="<a href='https://www.friendsofapachenetbeans.org'>Friends of Apache NetBeans (FoAN)</a>"
 
 # following lines only have to change for an nbpackage update
 nbpackage.url=https://dlcdn.apache.org/netbeans/netbeans-nbpackage/1.0/nbpackage-1.0-bin.zip
