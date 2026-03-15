@@ -52,6 +52,7 @@ Through the way the property files are combined, the values in the nbXY and the 
 values as given in the build.properties file, thereby making it almost effortless to build different nb and jdk combinations.
 
 https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/84ec58b2310823d2e97cfe8eed1d9672033875b3/build.properties#L1-L7
+
 ```properties
 netbeans.properties=nb29.properties
 jdk.properties=zulu-25.properties
