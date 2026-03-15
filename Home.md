@@ -44,6 +44,8 @@ You can then use that jdk as choice file in your next build.
 
 Also, whenever a new update of one of the JDK LTS releases is published, someone should update the associated file(s), so the next builds use the newest releases of those JDKs.
 
+__Note:__ When you add a JDK properties file, like `zulu-26`, please also update the choices in the [Build.yaml](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/.github/workflows/build.yaml) file, so it can be selected by the publisher.
+
 ## The role of the *.properties file.
 
 The build properties file specifiess the nbpackage version with url and sha value.
