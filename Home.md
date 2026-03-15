@@ -51,5 +51,5 @@ It also specifies the default netbeans and jdk choices, as well as the package-p
 Through the way the property files are combined, the values in the nbXY and the jdk properties file can override the
 values as given in the build.properties file, thereby making it almost effortless to build different nb and jdk combinations.
 [
-](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/84ec58b2310823d2e97cfe8eed1d9672033875b3/build.properties#L1..L7)
+](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/84ec58b2310823d2e97cfe8eed1d9672033875b3/build.properties#L1-L7)
 
