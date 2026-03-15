@@ -4,7 +4,7 @@
 * Choose a netbeans and JDK combination. Example `nb29` and `zulu-25`.
 * Combine the names in a release tag e.g `nb29-zulu-25`. Create the release with that tag on the releases page.
 * In the build action, enter the release, the  netbeans and jdk names given before (nb29-zulu-25, nb29, and zulu-25).
-* Select if you want signing for macos and window.
+* Select if you want signing for Apple macOS and/or Microsoft Windows.
 * Select which packages you want from deb_x86, deb_arm64, rpm_x64, windows_x64, macos_x64, and/or macos_arm64.
 * Press the run action button. The build step for all takes between 3 and 10 minutes, with the windows variant taking the longest.
 * If you want your macos packages stapled, wait approximately one hour and the run the *staple* action.
@@ -30,11 +30,13 @@ In the build action form you need to supply the release-tag, and supply the netb
  Select if you want the windows and macos packages signed. Then select which packages you want built.
  This should result in max 6 installers: 3 variants for Linux: `.deb` in x64 and arm flavor, and `.rpm` in x64 flavor; 2 for macOS in x64 and arm flavor, and 1 for Windows in x64 flavor.<br/>
   The current (as of 2026-02-17) build script creates the installers and pushes all but the macOS-specific installers to the release.
-4. The macOS installers need some extra processing, which is started in the build job. This notarization process takes some time. We will not wait for it to complete. Instead we simply let some time (typically 1 hour) pass. 
-5. After that hour, we trigger the final *Staple* step for the macOS installers. This runs the X-code stapler. After the stapling completes, the installer with the stapled ticket to it is uploaded to the release.
+4. The Apple macOS installers, when to be signed, need some extra processing, which is started in the build job. This notarization process takes some time. We will not wait for it to complete. Instead we simply let some time (typically 1 hour) pass.
+5. __Optional__, if signing is wanted. After that hour, we trigger the final *Staple* step for the macOS installers. This runs the X-code stapler. After the stapling completes, the installer with the stapled ticket to it is uploaded to the release.
 6. To make the release visible to te public, you must publish it, 
 6. We can now publish the release on the releases page, possibbly after updating the release notes and by using the *publish* button.
 7. To make the release visible on the [installers page](httsp://installers.friendsofapachenetbeans.org), we need to switch to the [installers-site Actions](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/actions) and run the *Update* and thereafter the *Deploy* action. Again provide the release tag in the *update* action form.
+
+When you are testing, please build one (or more) Linux variants only, they are the quickest, and do not incur extra load to the signing process.
 
 ## Additional JDK variants.
 
