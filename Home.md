@@ -86,7 +86,7 @@ jdk.vendor=Azul Zulu
 jdk.releasenotes.link=https://docs.azul.com/core/release-notes
 jdk.trademark.line="'Azul' and 'Azul Zulu' are trademarks or registered trademarks of Azul Systems, Inc."
 jdk.maindownloadpage=https://www.azul.com/downloads/
-
+# jdk.features='Keep commented for no extra Features'
 jdk.linux.x64.url=https://cdn.azul.com/zulu/bin/zulu25.32.17-ca-jdk25.0.2-linux_x64.zip
 jdk.linux.x64.sha=664f14258596537add2e4e91446594a451cd2710dba88f24533ba0e084bdc972
 
