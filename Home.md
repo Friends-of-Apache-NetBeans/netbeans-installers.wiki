@@ -1,7 +1,7 @@
 # Building and publishing Apache NetBeans installer packages.
 
 ## TL;DR.
-* Choose a netbeans and JDK combination. Example `nb29` and `zulu-25`.
+* Choose a NetBeans and JDK combination. Example `nb29` and `zulu-25`.
 * Combine the names in a release tag e.g `nb29-zulu-25`. Create the release with that tag on the releases page.
 * In the build action, enter the release, the  netbeans and jdk names given before (nb29-zulu-25, nb29, and zulu-25).
 * Select if you want signing for Apple macOS and/or Microsoft Windows.
