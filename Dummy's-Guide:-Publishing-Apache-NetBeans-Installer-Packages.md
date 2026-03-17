@@ -8,7 +8,7 @@
 
 ### Step 1 — Update Properties Files
 
-All properties files live in the root of the [[netbeans-installers repository](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers).
+All properties files live in the root of the [netbeans-installers repository](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers).
 
 1. Open [[nb29.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties) (replace `29` with your NetBeans version) and update:
    - `netbeans.url` — link to the new zip file
