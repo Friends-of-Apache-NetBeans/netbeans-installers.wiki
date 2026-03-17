@@ -30,7 +30,7 @@ All properties files live in the root of the [netbeans-installers repository](ht
 
 ### Step 3 — Run the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml)
 
-1. Go to the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml)
+1. Go to the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml) and click **Run workflow**.
 2. Fill in the form. For example:
    - **Release tag:** `nb29-zulu-25` (i.e., this is the [nb29-zulu-25](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases/tag/nb29-zulu-25) tag)
    - **NetBeans version:** `nb29` (i.e., this is the [nb29.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties) file)
