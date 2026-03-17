@@ -1,5 +1,3 @@
-## Publishing Apache NetBeans Installer Packages
-
 ### Before You Start
 - Decide on your NetBeans version (e.g. `nb29`) and JDK (e.g. `zulu-25`)
 - Confirm the Apache release zip is available at the public URL
