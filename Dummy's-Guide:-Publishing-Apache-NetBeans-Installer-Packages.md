@@ -1,3 +1,5 @@
+The below is an AI-generated and human-edited simplified version of https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/wiki#building-and-publishing-apache-netbeans-installer-packages.
+
 ### Before You Start
 - Decide on your NetBeans version (e.g. `nb29`) and JDK (e.g. `zulu-25`)
 - Confirm the Apache release zip is available at the public URL:
