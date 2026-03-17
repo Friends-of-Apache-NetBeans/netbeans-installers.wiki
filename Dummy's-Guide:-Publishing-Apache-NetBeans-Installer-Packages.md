@@ -8,10 +8,12 @@
 
 ### Step 1 — Update Properties Files
 
-1. Open `nbXY.properties` (e.g. `nb29.properties`) and update:
+All properties files live in the root of the [[netbeans-installers repository](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers).
+
+1. Open [`[nbXY.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties)`](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties) (e.g. `nb29.properties`) and update:
    - `netbeans.url` — link to the new zip file
    - `netbeans.sha` — the corresponding SHA checksum
-2. If the JDK needs updating, open (or create) `JDKNAME.properties` (e.g. `zulu-25.properties`) and update the URL and SHA for each platform: `linux.x64`, `linux.arm`, `windows.x64`, `macos.x64`, `macos.arm`
+2. If the JDK needs updating, open (or create) [`[JDKNAME.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties)`](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties) (e.g. `zulu-25.properties`) in the same root directory and update the URL and SHA for each platform: `linux.x64`, `linux.arm`, `windows.x64`, `macos.x64`, `macos.arm`
 3. Run the **Validate** GitHub Action to confirm all URLs resolve and checksums match
 
 ---
@@ -68,7 +70,7 @@ The new installers will now be visible at [[installers.friendsofapachenetbeans.o
 
 ### Adding a New JDK Variant *(optional)*
 
-1. Create a new file, e.g. `zulu-26.properties`, copying an existing one as a template
+1. Create a new file in the root of the [[netbeans-installers repository](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers), e.g. `zulu-26.properties`, copying an existing file such as [`[zulu-25.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties)`](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties) as a template
 2. Update all URLs and SHA values for each platform
 3. Add the new JDK as a selectable option in [`[Build.yaml](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/.github/workflows/build.yaml)`](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/.github/workflows/build.yaml)
 
