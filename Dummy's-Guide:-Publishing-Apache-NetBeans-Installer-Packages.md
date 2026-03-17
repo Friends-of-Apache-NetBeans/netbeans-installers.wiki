@@ -1,4 +1,3 @@
-
 ### Before You Start
 - Decide on your NetBeans version (e.g. `nb29`) and JDK (e.g. `zulu-25`)
 - Confirm the Apache release zip is available at the public URL:
@@ -9,7 +8,7 @@
 
 ### Step 1 — Update Properties Files
 
-All properties files live in the root of the [netbeans-installers repository](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers).
+All properties files live in the root of the [[netbeans-installers repository](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers).
 
 1. Open [[nb29.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties) (replace `29` with your NetBeans version) and update:
    - `netbeans.url` — link to the new zip file
@@ -65,13 +64,13 @@ This produces up to 6 installers: 2 Linux `.deb` (x64 + arm64), 1 Linux `.rpm` (
 2. Run the **Update** Action, providing the release tag (e.g. `nb29-zulu-25`)
 3. Run the **Deploy** Action
 
-The new installers will now be visible at [[installers.friendsofapachenetbeans.org](https://installers.friendsofapachenetbeans.org/)](https://installers.friendsofapachenetbeans.org). ✅
+The new installers will now be visible at https://installers.friendsofapachenetbeans.org ✅
 
 ---
 
 ### Adding a New JDK Variant *(optional)*
 
-1. Create a new file in the root of the [[netbeans-installers repository](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers), e.g. `zulu-26.properties`, copying an existing file such as [[zulu-25.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties) as a template
+1. Create a new file in the root of the [[netbeans-installers repository](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers), e.g. `zulu-26.properties`, copying [[zulu-25.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties) as a template
 2. Update all URLs and SHA values for each platform
 3. Add the new JDK as a selectable option in [[Build.yaml](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/.github/workflows/build.yaml)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/.github/workflows/build.yaml)
 
