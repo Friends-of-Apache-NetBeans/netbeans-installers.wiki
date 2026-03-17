@@ -80,4 +80,4 @@ Currently available JDK options: `zulu-25`, `zulu-21`, `temurin-25`, `zulufx-25`
 
 Note: Even if you provide a new JDK variant, the Set Up JDK step in the process will use Zulu.
 
-<img alt="image" src="https://github.com/user-attachments/assets/ba6dc814-10f6-4664-b767-45245ccaaca9" />
+<img width="1132" height="519" alt="image" src="https://github.com/user-attachments/assets/8e988b53-3b67-4cfb-a812-b200626e84d0" />
