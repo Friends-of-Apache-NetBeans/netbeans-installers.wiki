@@ -10,17 +10,17 @@
 
 All properties files live in the root of the [netbeans-installers repository](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers).
 
-1. Open [[nb29.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties) (replace `29` with your NetBeans version) and update:
+1. Open [nb29.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/nb29.properties) (replace `29` with your NetBeans version) and update:
    - `netbeans.url` — link to the new zip file
    - `netbeans.sha` — the corresponding SHA checksum
-2. If the JDK needs updating, open (or create) [[zulu-25.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties) (replace with your JDK name) in the same root directory and update the URL and SHA for each platform: `linux.x64`, `linux.arm`, `windows.x64`, `macos.x64`, `macos.arm`
+2. If the JDK needs updating, open (or create) [zulu-25.properties](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/zulu-25.properties) (replace with your JDK name) in the same root directory and update the URL and SHA for each platform: `linux.x64`, `linux.arm`, `windows.x64`, `macos.x64`, `macos.arm`
 3. Run the **Validate** GitHub Action to confirm all URLs resolve and checksums match
 
 ---
 
 ### Step 2 — Create a Release Tag
 
-1. Go to the [[Releases page](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases)
+1. Go to the [Releases page](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases)
 2. Create a new tag combining the NetBeans and JDK names, e.g. `nb29-zulu-25`
 3. Create a GitHub Release using that same tag
 
