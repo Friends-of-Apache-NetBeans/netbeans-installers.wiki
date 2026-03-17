@@ -1,35 +1,41 @@
 ### Before You Start
 - Decide on your NetBeans version (e.g. `nb29`) and JDK (e.g. `zulu-25`)
-- Confirm the Apache release zip is available at the public URL
+- Confirm the Apache release zip is available at the public URL:
+  - **Release candidates:** https://nightlies.apache.org/netbeans/candidate/netbeans/
+  - **Final releases:** https://dlcdn.apache.org/netbeans/netbeans
 
 ---
 
 ### Step 1 — Update Properties Files
 
-1. Open `nbXY.properties` (e.g. `nb29.properties`) and update the zip URL and SHA checksum
-2. If using a new or updated JDK, open (or create) the corresponding `JDKNAME.properties` (e.g. `zulu-25.properties`) and update all platform URLs and SHA values
-3. Run the **Validate** GitHub Action to confirm URLs and checksums are correct
+1. Open `nbXY.properties` (e.g. `nb29.properties`) and update:
+   - `netbeans.url` — link to the new zip file
+   - `netbeans.sha` — the corresponding SHA checksum
+2. If the JDK needs updating, open (or create) `JDKNAME.properties` (e.g. `zulu-25.properties`) and update the URL and SHA for each platform: `linux.x64`, `linux.arm`, `windows.x64`, `macos.x64`, `macos.arm`
+3. Run the **Validate** GitHub Action to confirm all URLs resolve and checksums match
 
 ---
 
 ### Step 2 — Create a Release Tag
 
-1. Go to the **Releases** page on GitHub
+1. Go to the [[Releases page](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases)
 2. Create a new tag combining the NetBeans and JDK names, e.g. `nb29-zulu-25`
-3. Create a GitHub Release using that tag
+3. Create a GitHub Release using that same tag
 
 ---
 
-### Step 3 — Run the Build Action
+### Step 3 — Run the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml)
 
-1. Go to the **Build Action** page
+1. Go to the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml)
 2. Fill in the form:
    - **Release tag:** `nb29-zulu-25`
    - **NetBeans version:** `nb29`
    - **JDK version:** `zulu-25`
    - **Signing:** toggle on/off for macOS and/or Windows
-   - **Packages:** select from `deb_x86`, `deb_arm64`, `rpm_x64`, `windows_x64`, `macos_x64`, `macos_arm64`
+   - **Packages:** select any combination of `deb_x86`, `deb_arm64`, `rpm_x64`, `windows_x64`, `macos_x64`, `macos_arm64`
 3. Click **Run** — expect 3–10 minutes (Windows takes longest)
+
+This produces up to 6 installers: 2 Linux `.deb` (x64 + arm64), 1 Linux `.rpm` (x64), 2 macOS (x64 + arm64), 1 Windows (x64). All non-macOS installers are pushed to the release immediately.
 
 > 💡 **Testing?** Build Linux variants only — they're fastest and don't touch the signing pipeline.
 
@@ -37,14 +43,14 @@
 
 ### Step 4 — Staple macOS Packages *(only if macOS signing was enabled)*
 
-1. Wait ~1 hour for Apple notarization to complete
-2. Run the **Staple** Action — this attaches the notarization ticket to the macOS installers and uploads them to the release
+1. Wait ~1 hour for Apple notarization to complete in the background
+2. Run the **Staple** Action — this runs the Xcode stapler, attaches the notarization ticket to each macOS installer, and uploads them to the release
 
 ---
 
 ### Step 5 — Publish the Release
 
-1. Go to the **Releases** page
+1. Go to the [[Releases page](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases)
 2. Review and update the release notes if needed
 3. Click **Publish**
 
@@ -52,11 +58,11 @@
 
 ### Step 6 — Update the Installers Website
 
-1. Switch to the **installers-site** repository
+1. Switch to the [[installers-site Actions](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/actions)](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/actions)
 2. Run the **Update** Action, providing the release tag (e.g. `nb29-zulu-25`)
 3. Run the **Deploy** Action
 
-The new installers will now be visible on the public website. ✅
+The new installers will now be visible at [[installers.friendsofapachenetbeans.org](https://installers.friendsofapachenetbeans.org/)](https://installers.friendsofapachenetbeans.org). ✅
 
 ---
 
@@ -64,4 +70,6 @@ The new installers will now be visible on the public website. ✅
 
 1. Create a new file, e.g. `zulu-26.properties`, copying an existing one as a template
 2. Update all URLs and SHA values for each platform
-3. Add the new JDK as a selectable option in `Build.yaml`
+3. Add the new JDK as a selectable option in [`[Build.yaml](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/.github/workflows/build.yaml)`](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/.github/workflows/build.yaml)
+
+Currently available JDK options: `zulu-25`, `zulu-21`, `temurin-25`, `zulufx-25`, and `none` (no bundled JDK).
