@@ -78,5 +78,5 @@ The new installers will now be visible at https://installers.friendsofapachenetb
 
 Currently available JDK options: `zulu-25`, `zulu-21`, `temurin-25`, `zulufx-25`, and `none` (no bundled JDK).
 
-Note: Even if you provide a new JDK variant, the **Setup JDK** step in the process will use Zulu.
+**Note:** Even though you provide a new JDK variant, the **Setup JDK** step in the process will use Zulu. I.e., the Java process of the build uses Zulu, even though the JDK variant of your choice will be downloaded and included in the build, as you'll see in the **Valide and cache** step.
 
