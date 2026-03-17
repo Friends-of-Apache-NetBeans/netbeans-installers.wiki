@@ -77,3 +77,7 @@ The new installers will now be visible at https://installers.friendsofapachenetb
 3. Add the new JDK as a selectable option in [Build.yaml](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/blob/main/.github/workflows/build.yaml)
 
 Currently available JDK options: `zulu-25`, `zulu-21`, `temurin-25`, `zulufx-25`, and `none` (no bundled JDK).
+
+Note: Even if you provide a new JDK variant, the Set Up JDK step in the process will use Zulu.
+
+<img width="2132" height="978" alt="image" src="https://github.com/user-attachments/assets/ba6dc814-10f6-4664-b767-45245ccaaca9" />
