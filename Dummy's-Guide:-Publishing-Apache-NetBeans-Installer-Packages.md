@@ -31,10 +31,10 @@ All properties files live in the root of the [netbeans-installers repository](ht
 ### Step 3 — Run the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml)
 
 1. Go to the [Build Action](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/build.yaml)
-2. Fill in the form:
+2. Fill in the form. For example:
    - **Release tag:** `nb29-zulu-25`
-   - **NetBeans version:** `nb29`
-   - **JDK version:** `zulu-25`
+   - **NetBeans version:** `[nb29](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/nb29.properties)`
+   - **JDK version:** `[zulu-25](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/actions/workflows/zulu-25.properties)`
    - **Signing:** toggle on/off for macOS and/or Windows
    - **Packages:** select any combination of `deb_x86`, `deb_arm64`, `rpm_x64`, `windows_x64`, `macos_x64`, `macos_arm64`
 3. Click **Run** — expect 3–10 minutes (Windows takes longest)
