@@ -12,7 +12,7 @@
 * To publish press the publish button on the release page.
 * To make the packages visible on the website, move over to the site repo and run the *update* and *deploy* actions in that order.
 
-## Detailed teps to publish a release of Apache NetBeans installers
+## Detailed steps to publish a release of Apache NetBeans installers
 
 1. Apache NetBeans publishes a new release as a zip file at the Apache NetBeans public URL.
    * for release candidates, this is https://nightlies.apache.org/netbeans/candidate/netbeans/
