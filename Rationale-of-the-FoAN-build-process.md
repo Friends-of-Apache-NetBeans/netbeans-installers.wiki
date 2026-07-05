@@ -1,3 +1,11 @@
+*Summary*
+
+Friends of Apache NetBeans provides this build service of *Apache NetBeans installers* by means of GitHub actions that build and sign
+installers or installable packages.
+The build actions can be triggered by any author with write access to this repository, particularly by Apache NetBeans Program Committee members.
+All publications of builds should follow the Apache NetBeans Program Committee publication rules.
+The configuration of a new build and signing process is described in [Dummy's-Guide:-Publishing-Apache-NetBeans-Installer-Package](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/wiki/Dummy's-Guide:-Publishing-Apache-NetBeans-Installer-Packages)
+
 # History
 
 to be filled in.
@@ -20,13 +28,13 @@ In particular, on Windows and Apple macOS, an installer or package to be accepte
 
 # Avoid single points of failure.
 
-The Apache NetBeans project is maintained by a group of volunteers and is remarkably stable. The common goal is to keep the platform and its derived work alive and kicking. That implies that the group wants to avoid binding specific tasks to specific persons for various and obvious reasons.
+The Apache NetBeans project is maintained by a group of volunteers and is remarkably stable. The common goal is to keep the platform and its derived work alive and kicking. That implies the group wants to avoid binding specific tasks to specific people for various obvious reasons.
 
 # Role Friends of Apache NetBeans (FoAN).
 
 The rules of the Apache Software Foundation (ASF) appear to prohibit distributing binary programs under the ASF banner, so all installers up to now have been created and published outside the ASF.
 
-In 2024, it was decided to start a subproject to set up a stable project outside ASF, with the intention of making the creation of installers and packages independent of a single well-known member of the Apache NetBeans developer group. The said member maintained a working setup as a repository. A local clone of the repository on a specific OS allows the creation (and signing) of installers or packages.
+In 2024, it was decided to start a subproject to establish a stable project outside ASF, with the intention of making the creation of installers and packages independent of any single well-known member of the Apache NetBeans developer group. The said member maintained a working setup as a repository. A local clone of the repository on a specific OS allows the creation (and signing) of installers or packages.
 However, it was also possible to run the creation of the installer or package as a build service on GitHub. At that time, signing was left as a second step after the building and required downloading the installer/package, signing it and uploading the result back to the published directory. To do this, you need a Windows machine to sign the Windows installer and an Apple ARM machine to sign the macOS packages. Not everyone who would be willing to pick up an installer build and publish task may have all that hardware available, and typically does not use such a mix on a daily basis.
 
 # Apache NetBeans Program Committee rules
@@ -35,7 +43,7 @@ The Apache NetBeans bylaws state that any publication of software and documentat
 * All software must be tested before being published.
 * Before publishing a point release (in contrast to an RC release), it needs to undergo a voting process, in which program committee members (PCM) have a binding vote.
 * The products that are published by Apache NetBeans PC are a source archive and a zip file that can be considered as the binary, since said zip includes everything to run Apache NetBeans, with the exception of a JDK.
-* Derived work (in particular installers or packages) may only be published after the official Apache NetBeans (previous point) release has been published
+* Derived work (in particular, installers or packages) may only be published after the official Apache NetBeans (previous point) release has been published
 * All and any acts of publishing must be done by a Program Committee Member.
 
 Whether an installer or package needs to include a JDK or not is still under debate. Both ASF and the Apache NetBeans PC rules are either confusing, restrictive, or a combination of both, and, as of now (2026-07-05), are still under debate.
