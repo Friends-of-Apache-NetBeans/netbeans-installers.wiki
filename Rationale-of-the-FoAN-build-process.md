@@ -29,7 +29,7 @@ The rules of the Apache Software Foundation (ASF) appear to prohibit distributin
 In 2024, it was decided to start a subproject to set up a stable project outside ASF, with the intention of making the creation of installers and packages independent of a single well-known member of the Apache NetBeans developer group. The said member maintained a working setup as a repository. A local clone of the repository on a specific OS allows the creation (and signing) of installers or packages.
 However, it was also possible to run the creation of the installer or package as a build service on GitHub. At that time, signing was left as a second step after the building and required downloading the installer/package, signing it and uploading the result back to the published directory. To do this, you need a Windows machine to sign the Windows installer and an Apple ARM machine to sign the macOS packages. Not everyone who would be willing to pick up an installer build and publish task may have all that hardware available, and typically does not use such a mix on a daily basis.
 
-# Apache NetBeans Program Committe rules
+# Apache NetBeans Program Committee rules
 
 The Apache NetBeans bylaws state that any publication of software and documentation must comply with the following minimum rules:
 * All software must be tested before being published.
@@ -45,6 +45,9 @@ Throughout history, various installer/package variants existed, with or without 
 * ASF rules prohibit including a JDK, which is the main reason why the installer/package effort is outside of ASF. 
 * Ease of use appears to prefer the inclusion of a JDK.
 * Java tradition is to install the JRE or JDK as a separate artefact.
+* There are voices that infer that publishing a derived artefact, such as an installer/package, must include a JDK.
+
+To the last point, we (FoAN) say: the installer/package is *not* the same as a zip file. It is both *transformed* and *enhanced* to comply with the platform-specific format and integrity requirements. This makes it not the same. Including a JDK both complicates the work and increases the number of installers/packages that need to be created. For instance, for Apple macOS, without the JDK, you only need one installer, since the JDK makes it hardware (arch) specific. The Apache NetBeans IDE is, like many Java programs, completely ARCH agnostic. With a JDK, you need two. Same for the other OS-es.
 
 ## Make developer independence great.
 
