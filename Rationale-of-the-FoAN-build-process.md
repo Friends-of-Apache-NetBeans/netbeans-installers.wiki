@@ -34,10 +34,17 @@ However, it was also possible to run the creation of the installer or package as
 The Apache NetBeans bylaws state that any publication of software and documentation must comply with the following minimum rules:
 * All software must be tested before being published.
 * Before publishing a point release (in contrast to an RC release), it needs to undergo a voting process, in which program committee members (PCM) have a binding vote.
-* The act of publishing must be done by a PCM.
+* The products that are published by Apache NetBeans PC are a source archive and a zip file that can be considered as the binary, since said zip includes everything to run Apache NetBeans, with the exception of a JDK.
+* Derived work (in particular installers or packages) may only be published after the official Apache NetBeans (previous point) release has been published
+* All and any acts of publishing must be done by a Program Committee Member.
 
-Whether an installer or package needs to include a JDK or not is still under debate. Both ASF and the Apache NetBeans PC rules are either confusing, restrictive or a combination of both and as of now (2026-07-05) still under debate.
+Whether an installer or package needs to include a JDK or not is still under debate. Both ASF and the Apache NetBeans PC rules are either confusing, restrictive, or a combination of both, and, as of now (2026-07-05), are still under debate.
 
+Throughout history, various installer/package variants existed, with or without JDK.
+
+* ASF rules prohibit including a JDK, which is the main reason why the installer/package effort is outside of ASF. 
+* Ease of use appears to prefer the inclusion of a JDK.
+* Java tradition is to install the JRE or JDK as a separate artefact.
 
 ## Make developer independence great.
 
