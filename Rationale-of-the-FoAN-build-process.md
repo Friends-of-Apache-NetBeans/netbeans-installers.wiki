@@ -44,10 +44,10 @@ Throughout history, various installer/package variants existed, with or without 
 
 * ASF rules prohibit including a JDK, which is the main reason why the installer/package effort is outside of ASF. 
 * Ease of use appears to prefer the inclusion of a JDK.
-* Java tradition is to install the JRE or JDK as a separate artefact.
+* Java tradition is to install the JRE or JDK as a separate artefact. With an IDE like Apache NetBeans, we expect the end user (a developer) to be able to deal with a Java installation. For an Apache NetBeans Platform-based application, other rules may apply.
 * There are voices that infer that publishing a derived artefact, such as an installer/package, must include a JDK.
 
-To the last point, we (FoAN) say: the installer/package is *not* the same as a zip file. It is both *transformed* and *enhanced* to comply with the platform-specific format and integrity requirements. This makes it not the same. Including a JDK both complicates the work and increases the number of installers/packages that need to be created. For instance, for Apple macOS, without the JDK, you only need one installer, since the JDK makes it hardware (arch) specific. The Apache NetBeans IDE is, like many Java programs, completely ARCH agnostic. With a JDK, you need two. Same for the other OS-es.
+Regarding the last point, we (FoAN) say that the installer/package is *not* the same as a zip file, but is derived from it. It is both *transformed* and *enhanced* to comply with the platform-specific format and integrity requirements. This makes it *not* the same as the zip file. Including a JDK both complicates the work and increases the number of installers/packages that need to be created. For instance, for Apple macOS, without the JDK, you only need one installer, since the JDK makes it hardware (arch) specific. The Apache NetBeans IDE is, like many Java programs, completely ARCH agnostic. With a JDK, you need two. Same for the other OS-es.
 
 ## Make developer independence great.
 
@@ -59,6 +59,7 @@ When the task of completing the installer's project was transferred to FoAN, it 
 
 Certificate contract for Apple and Windows to be signed and paid by FoAN.
 
+To build, sign, and publish, one technically needs rights to [this](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/) and the [netbeans-installers-site](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/) repository. This is automatically enforced by GitHub. To comply with the PC rules, the individual who builds and publishes must be a PCM.
 --- still under hand
 
 
