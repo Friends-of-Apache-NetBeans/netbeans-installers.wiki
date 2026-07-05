@@ -66,6 +66,10 @@ FoAN is a legal entity according to Dutch law,  with an active board.
 
 * The work to be done by a PCM that wants to publish the next installer is laid out in [Dummy's-Guide:-Publishing-Apache-NetBeans-Installer-Package](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/wiki/Dummy's-Guide:-Publishing-Apache-NetBeans-Installer-Packages)
 
+## FoAN naming rules.
+
+We strongly think that when an installer/package includes more than just the Apache NetBeans binary code, that fact should be reflected in the name of the artefact. For instance, for Windows x86 and Apache NetBeans 30, when the exe file contains a JDK, zulu-25 in the example, then the name should be something similar to *`Apache-NetBeans-30-zulu-25.exe`*. Without a JDK it can be *`Apache-NetBeans-30.exe`*. Similar for the other platforms. For Windows, we currently only provide an x86 hardware platform release, which is why for Windows the ARCH part is missing. When no JDK is included, the ARCH tag can be omitted, or be changed to `noarch` of `all`. See the [releases](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/releases) page for examples.
+
 --- still under hand
 
 
