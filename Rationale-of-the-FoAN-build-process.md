@@ -57,9 +57,13 @@ The main requirement that FoAN focused on is to make the build-and-sign process 
 
 When the task of completing the installer's project was transferred to FoAN, it was quickly decided that the signing step should be made an integral part of the build process and run under the provided build service.
 
-Certificate contract for Apple and Windows to be signed and paid by FoAN.
+* Certificate contract for Apple and Windows to be signed and paid by FoAN.
+FoAN is a legal entity according to Dutch law,  with an active board.
 
-To build, sign, and publish, one technically needs rights to [this](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/) and the [netbeans-installers-site](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/) repository. This is automatically enforced by GitHub. To comply with the PC rules, the individual who builds and publishes must be a PCM.
+* To build, sign, and publish, one technically needs rights to [this](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/) and the [netbeans-installers-site](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/) repository. This is automatically enforced by GitHub. 
+
+* To comply with the PC rules, the individual who builds and publishes must be a PCM.
+
 --- still under hand
 
 
