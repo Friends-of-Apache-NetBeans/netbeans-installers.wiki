@@ -1,0 +1,56 @@
+# History
+
+to be filled in.
+
+# Apache NetBeans needs OS specific installers.
+
+The Apache NetBeans Program Committee found that many end users prefer a familiar way to install software on their hardware.
+
+For Microsoft Windows users, that means an EXE file of an MSI package or similar.
+For Apple macOS users, PKG files or DMG images.
+For Linux DEB or RPM files.
+
+Each of the mentioned operating systems is available on at least two relevant hardware platforms.
+
+# What is an installer?
+
+As always, that depends. Also note that for all platforms, except Windows, *installer* is a misnomer, since the name implies that it is something that does something, in particular installing software, which implies that an installer is a kind of program. For the Windows variant, that is true, for all the other OS-es it is not. For those, the better name is *package*, a container with prescribed structure and semantics. The actual installation is then done by a OS specific and native installer programme, which verifies the integrity of the package and then unpacks and configures or registers the software under installation.
+
+In particular, on Windows and Apple macOS, an installer or package to be accepted by the target platform must be signed. Of course, the way of *signing* is OS specific. Also note that signing requires an authenticated certificate or similar, which may cost money. 
+
+# Avoid single points of failure.
+
+The Apache NetBeans project is maintained by a group of volunteers and is remarkably stable. The common goal is to keep the platform and its derived work alive and kicking. That implies that the group wants to avoid binding specific tasks to specific persons for various and obvious reasons.
+
+# Role Friends of Apache NetBeans (FoAN).
+
+The rules of the Apache Software Foundation (ASF) appear to prohibit distributing binary programs under the ASF banner, so all installers up to now have been created and published outside the ASF.
+
+In 2024, it was decided to start a subproject to set up a stable project outside ASF, with the intention of making the creation of installers and packages independent of a single well-known member of the Apache NetBeans developer group. The said member maintained a working setup as a repository. A local clone of the repository on a specific OS allows the creation (and signing) of installers or packages.
+However, it was also possible to run the creation of the installer or package as a build service on GitHub. At that time, signing was left as a second step after the building and required downloading the installer/package, signing it and uploading the result back to the published directory. To do this, you need a Windows machine to sign the Windows installer and an Apple ARM machine to sign the macOS packages. Not everyone who would be willing to pick up an installer build and publish task may have all that hardware available, and typically does not use such a mix on a daily basis.
+
+# Apache NetBeans Program Committe rules
+
+The Apache NetBeans bylaws state that any publication of software and documentation must comply with the following minimum rules:
+* All software must be tested before being published.
+* Before publishing a point release (in contrast to an RC release), it needs to undergo a voting process, in which program committee members (PCM) have a binding vote.
+* The act of publishing must be done by a PCM.
+
+Whether an installer or package needs to include a JDK or not is still under debate. Both ASF and the Apache NetBeans PC rules are either confusing, restrictive or a combination of both and as of now (2026-07-05) still under debate.
+
+
+## Make developer independence great.
+
+The transfer included creating a clone or a fork of the existing installers repository.
+
+The main requirement that FoAN focused on is to make the build-and-sign process independent of specific individuals, without throwing ASF of Apache NetBeans PC rules overboard.
+
+When the task of completing the installer's project was transferred to FoAN, it was quickly decided that the signing step should be made an integral part of the build process and run under the provided build service.
+
+Certificate contract for Apple and Windows to be signed and paid by FoAN.
+
+--- still under hand
+
+
+
+
