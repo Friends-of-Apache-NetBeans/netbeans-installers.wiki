@@ -58,6 +58,10 @@ This produces up to 6 installers: 2 Linux `.deb` (x64 + arm64), 1 Linux `.rpm` (
 2. Review and update the release notes, if needed.
 3. Click **Publish**.
 
+*Note*: Pressing the publish is the act of publication. It can´t be reverted and therefor should only be done when all checks test positively, in particular the required tests of the installers/packages and the fact that the official Apache NetBeans zip file for this release has been made publicly available by some PCM.
+
+There are various organisations or downstream installations services, such as Winget, that uses the releases from this repository and do not look at the installers website mentioned below.
+
 ---
 
 ### Step 6 — Update the Installers Website
