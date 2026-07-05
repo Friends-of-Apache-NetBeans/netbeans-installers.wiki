@@ -62,7 +62,9 @@ FoAN is a legal entity according to Dutch law,  with an active board.
 
 * To build, sign, and publish, one technically needs rights to [this](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/) and the [netbeans-installers-site](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers-site/) repository. This is automatically enforced by GitHub. 
 
-* To comply with the PC rules, the individual who builds and publishes must be a PCM.
+* To comply with the PC rules, the individual who builds and publishes must be a PCM. This implies that we, FoAN, will invite willing PC members as authors in said repositories. As far as future development goes, the same rules, way of working, and etiquette that apply to the Apache repositories apply.
+
+* The work to be done by a PCM that wants to publish the next installer is laid out in [Dummy's-Guide:-Publishing-Apache-NetBeans-Installer-Package](https://github.com/Friends-of-Apache-NetBeans/netbeans-installers/wiki/Dummy's-Guide:-Publishing-Apache-NetBeans-Installer-Packages)
 
 --- still under hand
 
